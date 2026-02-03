@@ -234,6 +234,19 @@ class PDFWriterPool:
         self.document.save("output.pdf")
         self.document.close()
 
+    def save_file_as_io(self) -> io.BytesIO:
+        """
+        Saves the document to a BytesIO object.
+
+        Returns:
+            io.BytesIO: The BytesIO object.
+        """
+        output = io.BytesIO()
+        self.document.save(output)
+        self.document.close()
+        output.seek(0)
+        return output
+
 
 async def main(num_processes: int = 1):
     """
